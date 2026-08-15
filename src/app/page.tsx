@@ -5,6 +5,8 @@ import { Categories } from "@/components/home/Categories";
 import { Products } from "@/components/home/Products";
 import { About } from "@/components/home/About";
 import { Benefits } from "@/components/home/Benefits";
+import { Testimonials } from "@/components/home/Testimonials";
+import { Newsletter } from "@/components/home/Newsletter";
 
 export default function Home() {
   return (
@@ -16,6 +18,8 @@ export default function Home() {
         <Products />
         <About />
         <Benefits />
+        <Testimonials />
+        <Newsletter />
       </main>
       <Footer />
     </>
