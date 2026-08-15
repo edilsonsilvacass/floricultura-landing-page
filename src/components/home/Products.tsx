@@ -1,5 +1,4 @@
-import { products } from "@/data/products";
-import { ProductGrid } from "@/components/ProductGrid";
+import { ProductCatalog } from "@/components/ProductCatalog";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 
 export function Products() {
@@ -17,7 +16,7 @@ export function Products() {
         />
 
         <div className="mt-12">
-          <ProductGrid products={products} />
+          <ProductCatalog />
         </div>
       </div>
     </section>
