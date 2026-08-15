@@ -1,7 +1,10 @@
+"use client";
+
 import Image from "next/image";
 import type { Product, ProductBadge } from "@/types";
 import { formatPrice } from "@/utils/format";
 import { getCategoryName } from "@/utils/categories";
+import { useCart } from "@/hooks/useCart";
 import { CartIcon } from "@/components/ui/icons";
 
 const badgeStyles: Record<ProductBadge, string> = {
@@ -21,6 +24,7 @@ interface ProductCardProps {
 }
 
 export function ProductCard({ product }: ProductCardProps) {
+  const { addItem } = useCart();
   const hasPromo = typeof product.promoPrice === "number";
 
   return (
@@ -71,6 +75,7 @@ export function ProductCard({ product }: ProductCardProps) {
         <div className="mt-5 flex-1" />
         <button
           type="button"
+          onClick={() => addItem(product)}
           className="inline-flex h-11 w-full items-center justify-center gap-2 rounded-full border border-brand-700/70 text-sm font-semibold text-brand-800 transition-colors hover:bg-brand-700 hover:text-white focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-brand-500"
           aria-label={`Adicionar ${product.name} ao carrinho`}
         >

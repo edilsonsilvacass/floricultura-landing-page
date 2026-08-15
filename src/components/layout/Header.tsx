@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import { useCart } from "@/hooks/useCart";
 import { Button } from "@/components/ui/Button";
 import { CartIcon, CloseIcon, FlowerIcon, MenuIcon } from "@/components/ui/icons";
 
@@ -13,6 +14,7 @@ const navLinks = [
 ];
 
 export function Header() {
+  const { count, openCart } = useCart();
   const [isOpen, setIsOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
 
@@ -67,9 +69,15 @@ export function Header() {
             variant="ghost"
             size="sm"
             className="relative"
-            aria-label="Abrir carrinho de compras"
+            aria-label={`Abrir carrinho de compras${count > 0 ? `, ${count} itens` : ""}`}
+            onClick={openCart}
           >
             <CartIcon className="h-5 w-5" />
+            {count > 0 ? (
+              <span className="absolute -right-0.5 -top-0.5 inline-flex h-5 min-w-5 items-center justify-center rounded-full bg-accent-500 px-1 text-xs font-bold text-white">
+                {count}
+              </span>
+            ) : null}
           </Button>
 
           <button
