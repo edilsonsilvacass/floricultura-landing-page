@@ -18,6 +18,7 @@ export function CartDrawer() {
     updateQuantity,
   } = useCart();
   const closeButtonRef = useRef<HTMLButtonElement>(null);
+  const panelRef = useRef<HTMLElement>(null);
 
   useEffect(() => {
     if (!isOpen) return;
@@ -25,7 +26,27 @@ export function CartDrawer() {
     document.body.style.overflow = "hidden";
 
     const onKeyDown = (event: KeyboardEvent) => {
-      if (event.key === "Escape") closeCart();
+      if (event.key === "Escape") {
+        closeCart();
+        return;
+      }
+      if (event.key !== "Tab" || !panelRef.current) return;
+
+      const focusable = panelRef.current.querySelectorAll<HTMLElement>(
+        'a[href], button:not([disabled]), input, select, textarea, [tabindex]:not([tabindex="-1"])',
+      );
+      if (focusable.length === 0) return;
+
+      const first = focusable[0];
+      const last = focusable[focusable.length - 1];
+
+      if (event.shiftKey && document.activeElement === first) {
+        event.preventDefault();
+        last.focus();
+      } else if (!event.shiftKey && document.activeElement === last) {
+        event.preventDefault();
+        first.focus();
+      }
     };
     window.addEventListener("keydown", onKeyDown);
     return () => {
@@ -44,7 +65,10 @@ export function CartDrawer() {
         aria-hidden="true"
       />
 
-      <aside className="absolute right-0 top-0 flex h-full w-full max-w-md flex-col bg-cream-50 shadow-lift">
+      <aside
+        ref={panelRef}
+        className="absolute right-0 top-0 flex h-full w-full max-w-md flex-col bg-cream-50 shadow-lift"
+      >
         <div className="flex items-center justify-between border-b border-ink-100 px-5 py-4">
           <h2 className="flex items-center gap-2 font-display text-xl font-bold text-brand-950">
             <CartIcon className="h-5 w-5 text-brand-600" />

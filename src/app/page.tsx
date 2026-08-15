@@ -12,7 +12,7 @@ export default function Home() {
   return (
     <>
       <Header />
-      <main id="inicio">
+      <main id="main-content">
         <Hero />
         <Categories />
         <Products />
